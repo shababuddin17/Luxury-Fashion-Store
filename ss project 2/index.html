@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURELIX — Crafted For The Bold.</title>
+    <meta name="description" content="AURELIX is a premium luxury fashion e-commerce brand offering curated collections for the bold. Shop designer clothing, sneakers, accessories, and more." />
+    <link rel="canonical" href="https://aurelix.example.com/" />
+
+    <meta property="og:title" content="AURELIX — Crafted For The Bold." />
+    <meta property="og:description" content="Premium luxury fashion e-commerce for the bold. Discover curated collections, designer pieces, and exclusive drops." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aurelix.example.com/" />
+    <meta property="og:image" content="https://aurelix.example.com/og-image.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AURELIX — Crafted For The Bold." />
+    <meta name="twitter:description" content="Premium luxury fashion e-commerce for the bold." />
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <div class="spinner"></div>
+        <div class="brand-loader">A<span class="dot">.</span></div>
+    </div>
+
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+
+    <div id="scrollProgress"></div>
+
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container">
+            <a class="navbar-brand brand" href="#" onclick="navigateTo('home')">
+                A<span class="dot">.</span><span class="sub">/LIX</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active" href="#" data-page="home" onclick="navigateTo('home')">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-page="shop" onclick="navigateTo('shop')">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-page="collections" onclick="navigateTo('collections')">Collections</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-page="about" onclick="navigateTo('about')">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-page="contact" onclick="navigateTo('contact')">Contact</a></li>
+                <li class="nav-item">
+                    <a class="nav-link nav-icon" href="#" onclick="navigateTo('wishlist')" aria-label="Wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge-icon" id="wishlistBadge">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-icon" href="#" onclick="navigateTo('cart')" aria-label="Cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge-icon" id="cartBadge">0</span>
+                    </a>
+                </li>
+                <li class="nav-item ms-2">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="page-section active" id="page-home">
+    <div class="hero" id="home">
+        <div class="hero-mesh"></div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content" data-aos="fade-right" data-aos-duration="800">
+                    <span class="hero-badge"><i class="fas fa-sparkle"></i> FW24 Collection</span>
+                    <h1 class="hero-title">
+                        Crafted For <br /><span class="highlight">The Bold.</span>
+                    </h1>
+                    <p class="hero-sub">
+                        Discover the new frontier of luxury fashion. Curated collections,
+                        exclusive drops, and timeless pieces for those who dare to stand out.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn-primary-custom" onclick="navigateTo('shop')"><span><i class="fas fa-arrow-right"></i> Explore Collection</span></a>
+                        <a href="#" class="btn-outline-custom" onclick="navigateTo('collections')"><i class="fas fa-layer-group"></i> View Drops</a>
+                    </div>
+                </div>
+                <div class="hero-visual" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="hero-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                            <span class="badge-premium">Editor's Pick</span>
+                            <span style="font-size:0.7rem;color:var(--text-muted);">Limited Edition</span>
+                        </div>
+                        <div class="floating-product">
+                            <div class="img-placeholder"><i class="fas fa-tshirt"></i></div>
+                            <div class="info">
+                                <div class="name">Oversized Silk Shirt</div>
+                                <div class="price">₹8,499 <span class="old-price">₹12,999</span></div>
+                            </div>
+                            <span style="color:var(--accent);font-size:0.7rem;font-weight:600;">-35%</span>
+                        </div>
+                        <div class="floating-product">
+                            <div class="img-placeholder"><i class="fas fa-shoe-prints"></i></div>
+                            <div class="info">
+                                <div class="name">Aurelix Runner V2</div>
+                                <div class="price">₹14,999</div>
+                            </div>
+                            <span style="color:var(--accent);font-size:0.7rem;font-weight:600;">New</span>
+                        </div>
+                        <div class="floating-product">
+                            <div class="img-placeholder"><i class="fas fa-clock"></i></div>
+                            <div class="info">
+                                <div class="name">Chronograph Watch</div>
+                                <div class="price">₹24,999 <span class="old-price">₹34,999</span></div>
+                            </div>
+                            <span style="color:var(--accent);font-size:0.7rem;font-weight:600;">-29%</span>
+                        </div>
+                        <div style="margin-top:0.8rem;font-size:0.75rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+                            <span><i class="fas fa-star" style="color:#F59E0B;"></i> 4.8 (2.4k reviews)</span>
+                            <span>Free shipping</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" style="position:relative;bottom:0;margin-top:2rem;">
+                <span style="font-size:0.6rem;letter-spacing:2px;color:var(--text-muted);">Scroll to explore</span>
+                <div class="line" style="width:30px;height:1.5px;background:var(--text-muted);border-radius:2px;margin:4px auto 0;"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-padding" style="background:var(--bg-secondary);padding-top:40px;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Best Sellers</span>
+                <h2 class="section-title">Featured <span class="highlight">Drops</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="products-grid" id="featuredProducts" data-aos="fade-up" data-aos-delay="200">
+                </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="padding-top:60px;background:var(--bg);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Collections</span>
+                <h2 class="section-title">Shop by <span class="highlight">Category</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-lg-3 col-6">
+                    <div class="category-card" style="background:var(--bg-card);border-radius:var(--radius);padding:1.8rem;text-align:center;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Men')">
+                        <div style="font-size:3rem;color:var(--accent);"><i class="fas fa-user-tie"></i></div>
+                        <h6 style="font-weight:600;margin-top:0.5rem;">Men</h6>
+                        <span style="font-size:0.7rem;color:var(--text-muted);">42 items</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="category-card" style="background:var(--bg-card);border-radius:var(--radius);padding:1.8rem;text-align:center;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Women')">
+                        <div style="font-size:3rem;color:var(--accent);"><i class="fas fa-female"></i></div>
+                        <h6 style="font-weight:600;margin-top:0.5rem;">Women</h6>
+                        <span style="font-size:0.7rem;color:var(--text-muted);">38 items</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="category-card" style="background:var(--bg-card);border-radius:var(--radius);padding:1.8rem;text-align:center;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Accessories')">
+                        <div style="font-size:3rem;color:var(--accent);"><i class="fas fa-gem"></i></div>
+                        <h6 style="font-weight:600;margin-top:0.5rem;">Accessories</h6>
+                        <span style="font-size:0.7rem;color:var(--text-muted);">28 items</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="category-card" style="background:var(--bg-card);border-radius:var(--radius);padding:1.8rem;text-align:center;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Sneakers')">
+                        <div style="font-size:3rem;color:var(--accent);"><i class="fas fa-shoe-prints"></i></div>
+                        <h6 style="font-weight:600;margin-top:0.5rem;">Sneakers</h6>
+                        <span style="font-size:0.7rem;color:var(--text-muted);">18 items</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+<section class="page-section section-padding" id="page-shop" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Shop</span>
+            <h2 class="section-title">All <span class="highlight">Products</span></h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="filter-section" data-aos="fade-up">
+            <div class="filter-group">
+                <label>Category</label>
+                <select id="filterCategory" onchange="applyFilters()">
+                    <option value="all">All Categories</option>
+                    <option value="Men">Men</option>
+                    <option value="Women">Women</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Sneakers">Sneakers</option>
+                </select>
+                <label>Sort</label>
+                <select id="filterSort" onchange="applyFilters()">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low → High</option>
+                    <option value="price-high">Price: High → Low</option>
+                    <option value="rating">Rating</option>
+                    <option value="newest">Newest</option>
+                </select>
+                <label>Price</label>
+                <input type="range" id="filterPrice" min="0" max="50000" step="500" value="50000" oninput="applyFilters()" style="width:180px;background:var(--border);height:4px;border-radius:2px;appearance:none;" />
+                <span id="priceDisplay" style="font-size:0.8rem;color:var(--text-muted);">₹50,000</span>
+                <button class="btn-glass" onclick="resetFilters()"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+        </div>
+
+        <div class="products-grid" id="shopProducts" data-aos="fade-up" data-aos-delay="200">
+            </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-collections" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Collections</span>
+            <h2 class="section-title">Curated <span class="highlight">Editions</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-sub">Handpicked drops for every occasion</p>
+        </div>
+        <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4 col-md-6">
+                <div class="collection-card" style="background:var(--bg-card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Men')">
+                    <div style="aspect-ratio:16/10;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,0.08);">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div style="padding:1.5rem;">
+                        <h5 style="font-weight:600;">The Gentleman</h5>
+                        <p style="color:var(--text-secondary);font-size:0.9rem;">Tailored suits, premium shirts, and refined accessories for the modern man.</p>
+                        <span style="color:var(--accent);font-size:0.8rem;">24 pieces <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="collection-card" style="background:var(--bg-card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Women')">
+                    <div style="aspect-ratio:16/10;background:linear-gradient(135deg,var(--secondary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,0.08);">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div style="padding:1.5rem;">
+                        <h5 style="font-weight:600;">The Muse</h5>
+                        <p style="color:var(--text-secondary);font-size:0.9rem;">Elegant dresses, statement pieces, and luxury accessories for the bold woman.</p>
+                        <span style="color:var(--accent);font-size:0.8rem;">18 pieces <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="collection-card" style="background:var(--bg-card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:var(--transition);cursor:pointer;" onclick="filterCategory('Sneakers')">
+                    <div style="aspect-ratio:16/10;background:linear-gradient(135deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,0.08);">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <div style="padding:1.5rem;">
+                        <h5 style="font-weight:600;">The Runway</h5>
+                        <p style="color:var(--text-secondary);font-size:0.9rem;">Limited edition sneakers, streetwear, and urban luxury for the culture.</p>
+                        <span style="color:var(--accent);font-size:0.8rem;">12 pieces <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-product" style="padding-top:100px;">
+    <div class="container">
+        <div class="row g-4" id="productDetailContainer">
+            </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-wishlist" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Saved</span>
+            <h2 class="section-title">Your <span class="highlight">Wishlist</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div id="wishlistContainer" data-aos="fade-up" data-aos-delay="200">
+            </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-cart" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Cart</span>
+            <h2 class="section-title">Your <span class="highlight">Bag</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-8">
+                <div id="cartItems">
+                    </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="cart-summary" style="background:var(--bg-card);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border);position:sticky;top:100px;">
+                    <h5 style="font-weight:600;margin-bottom:1rem;">Order Summary</h5>
+                    <div id="cartSummary">
+                        </div>
+                    <button class="btn-primary-custom w-100 mt-3" onclick="navigateTo('checkout')"><span><i class="fas fa-lock"></i> Proceed to Checkout</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-checkout" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Checkout</span>
+            <h2 class="section-title">Complete <span class="highlight">Order</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-7">
+                <div class="checkout-form" style="background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);">
+                    <h5 style="font-weight:600;margin-bottom:1.2rem;">Billing Details</h5>
+                    <form id="checkoutForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="chName" placeholder="John Doe" required />
+                                <div class="invalid-feedback">Please enter your name.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="chEmail" placeholder="john@example.com" required />
+                                <div class="invalid-feedback">Please enter a valid email.</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" id="chAddress" placeholder="123 Main St" required />
+                                <div class="invalid-feedback">Please enter your address.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-control" id="chCity" placeholder="Mumbai" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">State</label>
+                                <input type="text" class="form-control" id="chState" placeholder="Maharashtra" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Pincode</label>
+                                <input type="text" class="form-control" id="chPincode" placeholder="400001" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Payment Method</label>
+                                <select class="form-control" id="chPayment">
+                                    <option value="cod">Cash on Delivery</option>
+                                    <option value="upi">UPI</option>
+                                    <option value="card">Credit / Debit Card</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary-custom w-100"><span><i class="fas fa-check"></i> Place Order</span></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div style="background:var(--bg-card);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border);position:sticky;top:100px;">
+                    <h5 style="font-weight:600;margin-bottom:1rem;">Order Summary</h5>
+                    <div id="checkoutSummary">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-about" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">About</span>
+            <h2 class="section-title">The <span class="highlight">AURELIX</span> Story</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-6">
+                <div style="background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);">
+                    <h4 style="font-weight:600;">Crafted For The Bold.</h4>
+                    <p style="color:var(--text-secondary);">AURELIX was born from a vision to redefine luxury fashion for a new generation. We believe that style is not just about clothing — it's a statement of identity, confidence, and boldness.</p>
+                    <p style="color:var(--text-secondary);">Every piece in our collection is curated with meticulous attention to detail, quality, and design. From premium fabrics to innovative silhouettes, we craft for those who dare to stand out.</p>
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+                        <span style="background:rgba(109,40,217,0.06);color:var(--accent);padding:0.2rem 1rem;border-radius:50px;border:1px solid rgba(34,211,238,0.06);font-size:0.8rem;"><i class="fas fa-check-circle"></i> 50+ Designers</span>
+                        <span style="background:rgba(109,40,217,0.06);color:var(--accent);padding:0.2rem 1rem;border-radius:50px;border:1px solid rgba(34,211,238,0.06);font-size:0.8rem;"><i class="fas fa-check-circle"></i> 500+ Pieces</span>
+                        <span style="background:rgba(109,40,217,0.06);color:var(--accent);padding:0.2rem 1rem;border-radius:50px;border:1px solid rgba(34,211,238,0.06);font-size:0.8rem;"><i class="fas fa-check-circle"></i> 100% Authentic</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div style="background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);">
+                    <h4 style="font-weight:600;">Our Values</h4>
+                    <ul style="list-style:none;padding:0;color:var(--text-secondary);">
+                        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.8rem;align-items:center;"><i class="fas fa-gem" style="color:var(--primary);"></i> Uncompromising Quality</li>
+                        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.8rem;align-items:center;"><i class="fas fa-bolt" style="color:var(--accent);"></i> Bold Design Language</li>
+                        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.8rem;align-items:center;"><i class="fas fa-leaf" style="color:var(--secondary);"></i> Sustainable Practices</li>
+                        <li style="padding:0.5rem 0;display:flex;gap:0.8rem;align-items:center;"><i class="fas fa-heart" style="color:var(--primary);"></i> Customer First</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section section-padding" id="page-contact" style="padding-top:100px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Contact</span>
+            <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-5">
+                <div style="background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);">
+                    <h5 style="font-weight:600;">Reach Us</h5>
+                    <div style="padding:0.8rem 0;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:center;">
+                        <i class="fas fa-envelope" style="color:var(--accent);width:24px;"></i>
+                        <div><strong>Email</strong><br /><span style="color:var(--text-secondary);">hello@aurelix.com</span></div>
+                    </div>
+                    <div style="padding:0.8rem 0;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:center;">
+                        <i class="fas fa-phone" style="color:var(--accent);width:24px;"></i>
+                        <div><strong>Phone</strong><br /><span style="color:var(--text-secondary);">+91 98765 43210</span></div>
+                    </div>
+                    <div style="padding:0.8rem 0;display:flex;gap:1rem;align-items:center;">
+                        <i class="fas fa-map-marker-alt" style="color:var(--accent);width:24px;"></i>
+                        <div><strong>Location</strong><br /><span style="color:var(--text-secondary);">Mumbai, India</span></div>
+                    </div>
+                    <div style="display:flex;gap:1rem;margin-top:1rem;">
+                        <a href="#" style="color:var(--text-secondary);font-size:1.2rem;transition:var(--transition);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color:var(--text-secondary);font-size:1.2rem;transition:var(--transition);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color:var(--text-secondary);font-size:1.2rem;transition:var(--transition);"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div style="background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);">
+                    <h5 style="font-weight:600;margin-bottom:1rem;">Send a Message</h5>
+                    <form id="contactForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" id="ctName" placeholder="Your name" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="ctEmail" placeholder="you@example.com" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="ctSubject" placeholder="Subject" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" id="ctMessage" rows="4" placeholder="Your message..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary-custom w-100"><span><i class="fas fa-paper-plane"></i> Send Message</span></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="brand">A<span class="dot">.</span><span class="sub">Crafted For The Bold.</span></div>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.5rem;max-width:280px;">Luxury fashion for those who dare to stand out. Curated collections, exclusive drops, timeless style.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div>
+                <h6>Collections</h6>
+                <div class="links">
+                    <a href="#" onclick="navigateTo('shop')">Men</a>
+                    <a href="#" onclick="navigateTo('shop')">Women</a>
+                    <a href="#" onclick="navigateTo('shop')">Accessories</a>
+                    <a href="#" onclick="navigateTo('shop')">Sneakers</a>
+                </div>
+            </div>
+            <div>
+                <h6>Company</h6>
+                <div class="links">
+                    <a href="#" onclick="navigateTo('about')">About</a>
+                    <a href="#" onclick="navigateTo('contact')">Contact</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+            </div>
+            <div>
+                <h6>Support</h6>
+                <div class="links">
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Returns</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURELIX. All rights reserved. Crafted with <i class="fas fa-heart" style="color:var(--danger);"></i> and <i class="fas fa-code" style="color:var(--accent);"></i></p>
+        </div>
+    </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
